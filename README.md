@@ -9,15 +9,16 @@ A 4KB Python checkers engine for the make.fun competition
 
 Entry for the [make.fun bounty](https://make.fun/bounty/tiny-checkers-01-run-20261201) ($250 in USDC).
 
-`main.py` (3812 bytes) is a self-contained engine: bitboard
+`main.py` (3661 bytes) is a self-contained engine: bitboard
 representation, negamax + alpha-beta with PVS and LMR, transposition table,
 killer/history move ordering, capture-only quiescence, and a
 house-style PST evaluation with king-endgame draw knowledge.
-King premium tuned to 35 (king = 135, trade term decoupled to the
-v12 material definition). It plays over HTTP against the
+Promotion-exit term: a man on the penultimate rank scores its full
+advance (16) only if a forward-diagonal step to the crowning rank is
+empty; a fully blocked man scores 8. It plays over HTTP against the
 competition environment (`MAKEFUN_ENV_URL`). Standard library only,
 deterministic (fixed node budget, no clock-based search).
 
-Local practice results: ~1290–1360 Elo vs the house gauntlet
-(v18b mean 1333 over trials 0/1/2 @ 20000 nodes; packaged
-`main.py` trial-2: 1318).
+Local practice results: v18 beats v12 by +4.0 over 200 confirmation
+games (86.0 vs 82.0, same 100 new ballots, mixed opponents 32k /
+depth-8 / 125k); packaged `main.py` kit trials pending.
